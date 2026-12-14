@@ -25,6 +25,7 @@ export function createAssistantCore(p: ProfileData = defaultProfile) {
   const chunks = buildKnowledge(p);
   const index = new TfIdfIndex(chunks, [p.name, p.firstName]);
   const matcher = createJobMatcher(p);
+  const projectNames = p.projects.map((proj) => new RegExp(`\\b${proj.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
   const toolCtx: ToolContext = { profile: p, index, matcher };
   const composeCtx: ComposeContext = {
     firstName: p.firstName,
@@ -38,7 +39,9 @@ export function createAssistantCore(p: ProfileData = defaultProfile) {
     ask(query: string, options: AskOptions = {}): AskResult {
       const t0 = now();
       const result = index.search(query, { topK: options.topK ?? 5 });
-      const contactIntent = CONTACT_INTENT.test(query);
+      // "Does LeadLoop have WhatsApp ordering?" is about the product, not about
+      // reaching him, so a question naming a project never counts as contact.
+      const contactIntent = CONTACT_INTENT.test(query) && !projectNames.some((re) => re.test(query));
       // For "how do I reach / hire / call him" the form is the answer, so the
       // contact fact leads even when another fact scored higher.
       if (contactIntent && result.hits.length && result.hits[0].id !== "contact") {

@@ -179,7 +179,7 @@ export const profile: ProfileData = {
   resume: "/assets/Devansh_Lamba_Resume.pdf",
 
   about:
-    "I build backend systems that ship, not slideware. I built and run LeadLoop, a multi-tenant SaaS live in 10+ restaurants: bookings, orders, Razorpay payments, WhatsApp automation, marketing and revenue in one dashboard. Solo, I also shipped Siliqo, a multi-tenant agentic customer-support API with 7,400+ lines of code, 38 endpoints and 68 passing tests, running RAG on PostgreSQL + pgvector behind one provider-agnostic LLM layer across OpenAI, Anthropic and Google, and I'm building Vayris, an open-source (Apache 2.0) local-first AI agent for Windows. I design for real usage: secure multi-tenancy, plain code before LLM calls, and code that's still readable a year later. Outside engineering, I document the process for 1K+ subscribers across platforms.",
+    "I build backend systems that ship, not slideware. I built and run LeadLoop, a multi-tenant SaaS live and in daily use in 10+ restaurants: bookings, WhatsApp ordering, online billing, Razorpay payments, marketing and revenue in one dashboard. Solo, I also shipped Siliqo, a multi-tenant agentic customer-support API with 7,400+ lines of code, 38 endpoints and 68 passing tests, running RAG on PostgreSQL + pgvector behind one provider-agnostic LLM layer across OpenAI, Anthropic and Google, and I'm building Vayris, an open-source (Apache 2.0) local-first AI agent for Windows. I design for real usage: secure multi-tenancy, plain code before LLM calls, and code that's still readable a year later. Outside engineering, I document the process for 1K+ subscribers across platforms.",
 
   services: [
     {
@@ -222,7 +222,7 @@ export const profile: ProfileData = {
       role: "Founder & Lead Developer",
       when: "NOW",
       description:
-        "Built solo and run a multi-tenant platform live in 10+ restaurants: bookings, orders, payments, marketing and revenue in one dashboard, with Razorpay payments per merchant and per-restaurant WhatsApp automation as a Razorpay and Meta Business Tech Provider.",
+        "Built solo and run a multi-tenant platform live in 10+ restaurants: bookings, orders, WhatsApp ordering, online billing, payments, marketing and revenue in one dashboard, with Razorpay payments per merchant and per-restaurant WhatsApp automation as a Razorpay and Meta Business Tech Provider.",
       projectId: "leadloop",
     },
     {
@@ -284,21 +284,18 @@ export const profile: ProfileData = {
       role: "Founder & lead developer",
       repo: { visibility: "private" },
       summary:
-        "An outsourced digital department for restaurants, live in 10+ restaurants and run from one dashboard: table bookings, food orders, payments, marketing and daily revenue, with Razorpay payments and WhatsApp automation built in.",
+        "An outsourced digital department for restaurants, live and in daily use in 10+ restaurants, run from one dashboard: table bookings, food orders, WhatsApp ordering, online billing, payments, marketing and daily revenue, with Razorpay payments and WhatsApp automation built in.",
       highlights: [
         "Built solo a multi-tenant platform running in production for 10+ restaurants: bookings, orders, payments, marketing and revenue in one dashboard; it deliberately leaves out inventory and staff management.",
         "Razorpay Tech Provider: restaurants are onboarded to Razorpay services from inside the platform, with payments handled per merchant.",
-        "Meta Business Tech Provider: WhatsApp automation for bookings, order updates and marketing messages, per restaurant.",
+        "Meta Business Tech Provider: customers order over WhatsApp, and each restaurant gets WhatsApp automation for bookings, order updates and marketing messages.",
+        "Online billing for restaurants, built into the same dashboard.",
         "Protects sensitive data with AES-256 and runs on managed cloud infrastructure (Railway, Cloudflare), so new restaurants onboard without re-architecting.",
         "Multi-tenant by design: every restaurant runs on one shared template, and features unlock according to its subscription tier (plan-based feature locking).",
         "Monorepo with a Next.js dashboard and a separate Dockerised core service, on Supabase (PostgreSQL).",
         "Cost-aware: whatever plain code can do is done by code, and the cheapest suitable LLM is used only where it is needed, which keeps running costs low.",
       ],
-      planned: [
-        "A WhatsApp ordering agent",
-        "Voice and AI-call ordering in higher tiers",
-        "Online restaurant billing as the entry product",
-      ],
+      planned: ["Voice and AI-call ordering in higher tiers"],
     },
     {
       id: "siliqo",

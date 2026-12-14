@@ -222,7 +222,7 @@ export function buildKnowledge(p: ProfileData): Chunk[] {
         section: "projects",
         title: `${name}: planned, not shipped yet`,
         text: `Planned for ${name} and not shipped yet: ${project.planned.join("; ")}.`,
-        tags: [...nameTags, "planned", "roadmap", "next", "future", "upcoming", "whatsapp", "voice"],
+        tags: [...nameTags, "planned", "roadmap", "next", "future", "upcoming", "voice"],
       });
     }
 
@@ -334,7 +334,7 @@ export function buildKnowledge(p: ProfileData): Chunk[] {
       (primary ? `He is also on LinkedIn: ${primary}. ` : "") +
       (socials.length ? `You can follow his work on ${socials.map((s) => `${s.label} (${s.href})`).join(", ")}. ` : "") +
       (resume ? `His résumé is linked on the page at ${resume}. ` : ""),
-    tags: ["contact", "reach", "hire", "hiring", "touch", "connect", "message", "email", "mail", "phone", "call", "socials", "social", "linkedin", "github", "twitter", "youtube", "instagram", "resume", "cv", "available", "availability", "form", "response", "respond", "whatsapp", "talk", "interview"],
+    tags: ["contact", "reach", "hire", "hiring", "touch", "connect", "message", "email", "mail", "phone", "call", "socials", "social", "linkedin", "github", "twitter", "youtube", "instagram", "resume", "cv", "available", "availability", "form", "response", "respond", "talk", "interview"],
   });
 
   return chunks;

@@ -69,15 +69,20 @@ describe("assistant: project facts", () => {
     assert.doesNotMatch(r.answer, /github\.com\/[^ ]*siliqo/i);
   });
 
-  test("LeadLoop: what it is, that it's live, and planned work stays planned", () => {
+  test("LeadLoop: what it is, that it's live, what shipped, and planned work stays planned", () => {
     const what = core.ask("What is LeadLoop?");
     assert.equal(what.grounded, true);
     assert.match(what.answer, /Outsourced Digital Department for Restaurants|digital department for restaurants/i);
     const live = core.ask("Is LeadLoop live?").answer;
     assert.match(live, /LeadLoop .*is live|10\+ restaurants/);
     assert.doesNotMatch(live, /LeadLoop is not live yet/);
-    const planned = core.ask("Does LeadLoop have WhatsApp ordering?").answer;
-    assert.match(planned, /Planned for LeadLoop and not shipped yet/);
+    const whatsapp = core.ask("Does LeadLoop have WhatsApp ordering?").answer;
+    assert.match(whatsapp, /^LeadLoop/, "a product question about WhatsApp isn't a request for his number");
+    assert.match(whatsapp, /order over WhatsApp|WhatsApp ordering/);
+    assert.match(core.ask("What's his WhatsApp?").answer, /^The best way to reach/);
+    assert.doesNotMatch(whatsapp, /Planned for LeadLoop and not shipped yet: [^.]*WhatsApp/);
+    const voice = core.ask("Does LeadLoop take voice orders?").answer;
+    assert.match(voice, /Planned for LeadLoop and not shipped yet/);
     assert.match(core.ask("Can I see the LeadLoop code?").answer, /source code is private/);
   });
 
