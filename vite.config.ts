@@ -66,6 +66,8 @@ function apiRoutes(): Plugin {
         CONTACT_TO_EMAIL: loaded.CONTACT_TO_EMAIL,
         CONTACT_FROM_EMAIL: loaded.CONTACT_FROM_EMAIL,
         ALLOWED_ORIGINS: loaded.ALLOWED_ORIGINS,
+        SITE_URL: loaded.SITE_URL,
+        CONTACT_AUTOREPLY: loaded.CONTACT_AUTOREPLY,
         GEMINI_API_KEY: loaded.GEMINI_API_KEY,
         GEMINI_MODEL: loaded.GEMINI_MODEL,
       };

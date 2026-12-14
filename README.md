@@ -217,7 +217,7 @@ notes: [
 
 Visitors leave their name, email, organisation, the role they're hiring for, a short message and their consent to be contacted back; no phone field. The form sits in the Contact section (`src/components/ResponseForm/`) and opens from the navbar's RESPOND link, the Contact section's call-to-action, the command palette, the last tour stop, every pitch, and the button under assistant answers about getting in touch.
 
-Responses go to `api/contact.ts`, a Vercel Function that validates them and emails them to you through [Resend](https://resend.com) with reply-to set to the visitor, so you answer straight from your inbox. Abuse protection: a honeypot field, a minimum fill time, length and size caps, HTML and control-character stripping, an optional origin allow-list, and per-client rate limiting (best-effort, per serverless instance; add a rate-limiting rule in Vercel's firewall or Cloudflare for a hard limit).
+Responses go to `api/contact.ts`, a Vercel Function that validates them and emails them to you through [Resend](https://resend.com) as a branded HTML email (plain-text fallback included) with reply-to set to the visitor, so you answer straight from your inbox. When `CONTACT_FROM_EMAIL` is on your own verified domain, the visitor also gets a short confirmation email signed with the sender's display name. Its wording is fixed apart from their first name, it never echoes their message or reveals `CONTACT_TO_EMAIL`, and a failed confirmation doesn't fail the response. Abuse protection: a honeypot field, a minimum fill time, length and size caps, HTML and control-character stripping, an optional origin allow-list, and per-client rate limiting (best-effort, per serverless instance; add a rate-limiting rule in Vercel's firewall or Cloudflare for a hard limit).
 
 Settings live only in environment variables, never in the repo or the browser bundle. Copy `.env.example` to `.env.local` for local runs and set the same names in Vercel (Project → Settings → Environment Variables):
 
@@ -225,8 +225,10 @@ Settings live only in environment variables, never in the repo or the browser bu
 |---|---|
 | `RESEND_API_KEY` | API key from Resend. |
 | `CONTACT_TO_EMAIL` | Where responses are delivered. |
-| `CONTACT_FROM_EMAIL` | The sender. Resend's `onboarding@resend.dev` only delivers to your own Resend account's email; for anything else verify `devanshlamba.in` in Resend (it adds DNS records you put in Cloudflare) and use an address on it. |
+| `CONTACT_FROM_EMAIL` | The sender. Resend's `onboarding@resend.dev` only delivers to your own Resend account's email; for anything else verify `devanshlamba.in` in Resend (it adds DNS records you put in Cloudflare) and use an address on it, e.g. `Devansh Lamba <devansh@devanshlamba.in>`. Visitors reply to this address, so it needs to receive mail (Cloudflare Email Routing works). |
 | `ALLOWED_ORIGINS` | Optional, e.g. `https://devanshlamba.in,https://www.devanshlamba.in`. Applies to both endpoints. |
+| `SITE_URL` | Optional link used in the emails. Defaults to the first `ALLOWED_ORIGINS` entry, then the deployment's own URL. |
+| `CONTACT_AUTOREPLY` | Optional. `off` stops the visitor confirmation. |
 | `GEMINI_API_KEY` | Google AI Studio key for the assistant's live answers (below). |
 | `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL` | Optional. Default `gemini-flash-latest`, falling back to `gemini-3.1-flash-lite` when busy. |
 
