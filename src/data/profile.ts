@@ -49,6 +49,7 @@ export interface CareerEntry {
   when: string;
   description: string;
   projectId?: string;
+  link?: string;
 }
 
 export interface Service {
@@ -230,6 +231,7 @@ export const profile: ProfileData = {
       title: "And/or Labs",
       role: "Technical Advisor",
       when: "Remote",
+      link: "https://andorlabs.ca",
       description:
         "Advised And/or Labs, a growth consultancy in Calgary, Canada, on its software stack and workflow design for GTM engineering work, and designed AI-agent approaches to automate recurring multi-step tasks, using tools such as Paperflow. Letter of recommendation.",
     },
@@ -339,6 +341,7 @@ export const profile: ProfileData = {
         "Designed a tri-path routing architecture (a deterministic OS-command path, a lightweight conversational LLM, and deep agentic multi-step reasoning) sharing one unified tool registry, with MCP integration for extending capabilities.",
         "Integrated retrieval-augmented generation (RAG) to ground responses in local context, with guardrails that stop the agent taking unsafe or irreversible actions.",
         "Runs on either a user-supplied LLM API key or a fully local model, and ships as a monorepo with an Electron desktop client and a React web client.",
+        "Phase 2 is complete and in testing, and it is being packaged as a native Windows app.",
       ],
     },
     {
