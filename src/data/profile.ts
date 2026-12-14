@@ -179,7 +179,7 @@ export const profile: ProfileData = {
   resume: "/assets/Devansh_Lamba_Resume.pdf",
 
   about:
-    "I build backend systems that ship, not slideware. Solo, I designed and built Siliqo: a multi-tenant agentic customer-support API with 7,400+ lines of code, 38 endpoints and 68 passing tests, running RAG on PostgreSQL + pgvector behind one provider-agnostic LLM layer across OpenAI, Anthropic and Google. I'm building Vayris, an open-source (Apache 2.0) local-first AI agent for Windows, and I'm the founder-developer of two startups in development: Ordo, hyperlocal quick commerce, and LeadLoop, a digital department for restaurants. I design for real usage: secure multi-tenancy, plain code before LLM calls, and code that's still readable a year later. Outside engineering, I document the process for 1K+ subscribers across platforms.",
+    "I build backend systems that ship, not slideware. I built and run LeadLoop, a multi-tenant SaaS live in 10+ restaurants: bookings, orders, Razorpay payments, WhatsApp automation, marketing and revenue in one dashboard. Solo, I also shipped Siliqo, a multi-tenant agentic customer-support API with 7,400+ lines of code, 38 endpoints and 68 passing tests, running RAG on PostgreSQL + pgvector behind one provider-agnostic LLM layer across OpenAI, Anthropic and Google, and I'm building Vayris, an open-source (Apache 2.0) local-first AI agent for Windows. I design for real usage: secure multi-tenancy, plain code before LLM calls, and code that's still readable a year later. Outside engineering, I document the process for 1K+ subscribers across platforms.",
 
   services: [
     {
@@ -217,10 +217,27 @@ export const profile: ProfileData = {
 
   career: [
     {
+      id: "leadloop",
+      title: "LeadLoop",
+      role: "Founder & Lead Developer",
+      when: "NOW",
+      description:
+        "Built solo and run a multi-tenant platform live in 10+ restaurants: bookings, orders, payments, marketing and revenue in one dashboard, with Razorpay payments per merchant and per-restaurant WhatsApp automation as a Razorpay and Meta Business Tech Provider.",
+      projectId: "leadloop",
+    },
+    {
+      id: "andor-labs",
+      title: "And/or Labs",
+      role: "Technical Advisor",
+      when: "Remote",
+      description:
+        "Advised And/or Labs, a growth consultancy in Calgary, Canada, on its software stack and workflow design for GTM engineering work, and designed AI-agent approaches to automate recurring multi-step tasks, using tools such as Paperflow. Letter of recommendation.",
+    },
+    {
       id: "siliqo",
       title: "Siliqo — Agentic Customer Support API",
       role: "Solo Builder",
-      when: "NOW",
+      when: "2026",
       description:
         "Built a multi-tenant SaaS backend (7,400+ LOC, 38 endpoints, 68 passing tests) powering an embeddable AI support widget — RAG on PostgreSQL + pgvector, agentic tool-calling, provider-agnostic LLM abstraction across OpenAI, Anthropic, and Google.",
       projectId: "siliqo",
@@ -240,17 +257,8 @@ export const profile: ProfileData = {
       role: "Founder & Developer",
       when: "2025",
       description:
-        "Founded and lead development of a hyperlocal quick-commerce platform connecting retailers, customers, and delivery partners — secure REST APIs, real-time order tracking, and a React Native app.",
+        "Founded and designed the architecture and backend (auth, orders, inventory APIs) of a hyperlocal quick-commerce platform linking local retailers, customers and riders. The build is paused.",
       projectId: "ordo",
-    },
-    {
-      id: "leadloop",
-      title: "LeadLoop",
-      role: "Founder & Developer",
-      when: "Building",
-      description:
-        "Building an outsourced digital department for restaurants, run from one dashboard: bookings, orders, payments, marketing and daily revenue on a multi-tenant Next.js and Supabase platform with plan-based feature locking.",
-      projectId: "leadloop",
     },
     {
       id: "problem-solving",
@@ -263,6 +271,35 @@ export const profile: ProfileData = {
   ],
 
   projects: [
+    {
+      id: "leadloop",
+      title: "LeadLoop",
+      category: "Outsourced Digital Department for Restaurants",
+      stack: ["Next.js", "Docker", "Supabase (PostgreSQL)", "Monorepo", "Multi-tenant", "Razorpay", "Meta WhatsApp API", "Railway", "Cloudflare"],
+      image: "/images/leadloop-cover.png",
+      alt: "LeadLoop cover: an outsourced digital department for restaurants, run from one dashboard, with bookings, orders, payments, marketing and revenue.",
+      link: "https://theleadloop.in",
+      links: [{ label: "Website", href: "https://theleadloop.in" }],
+      status: "live",
+      role: "Founder & lead developer",
+      repo: { visibility: "private" },
+      summary:
+        "An outsourced digital department for restaurants, live in 10+ restaurants and run from one dashboard: table bookings, food orders, payments, marketing and daily revenue, with Razorpay payments and WhatsApp automation built in.",
+      highlights: [
+        "Built solo a multi-tenant platform running in production for 10+ restaurants: bookings, orders, payments, marketing and revenue in one dashboard; it deliberately leaves out inventory and staff management.",
+        "Razorpay Tech Provider: restaurants are onboarded to Razorpay services from inside the platform, with payments handled per merchant.",
+        "Meta Business Tech Provider: WhatsApp automation for bookings, order updates and marketing messages, per restaurant.",
+        "Protects sensitive data with AES-256 and runs on managed cloud infrastructure (Railway, Cloudflare), so new restaurants onboard without re-architecting.",
+        "Multi-tenant by design: every restaurant runs on one shared template, and features unlock according to its subscription tier (plan-based feature locking).",
+        "Monorepo with a Next.js dashboard and a separate Dockerised core service, on Supabase (PostgreSQL).",
+        "Cost-aware: whatever plain code can do is done by code, and the cheapest suitable LLM is used only where it is needed, which keeps running costs low.",
+      ],
+      planned: [
+        "A WhatsApp ordering agent",
+        "Voice and AI-call ordering in higher tiers",
+        "Online restaurant billing as the entry product",
+      ],
+    },
     {
       id: "siliqo",
       title: "Siliqo",
@@ -321,36 +358,9 @@ export const profile: ProfileData = {
       period: "Jan 2025 - Present",
       role: "Founder & developer",
       highlights: [
-        "Founded Ordo, a hyperlocal quick-commerce startup connecting local retailers, customers, and delivery partners, launching in Pune, and leads its architecture and full-stack development.",
-        "Building secure REST APIs for authentication, order management, and inventory operations, validated with Postman.",
-        "Building backend workflows for order processing and delivery tracking, and a React Native app with real-time order status updates.",
-      ],
-    },
-    {
-      id: "leadloop",
-      title: "LeadLoop",
-      category: "Outsourced Digital Department for Restaurants",
-      stack: ["Next.js", "Docker", "Supabase (PostgreSQL)", "Monorepo", "Multi-tenant", "LLM integration"],
-      image: "/images/leadloop-cover.png",
-      alt: "LeadLoop cover: an outsourced digital department for restaurants, run from one dashboard, with bookings, orders, payments, marketing and revenue.",
-      link: "",
-      status: "in-development",
-      role: "Founder & developer",
-      repo: { visibility: "private" },
-      deployed: false,
-      summary:
-        "An outsourced digital department for restaurants, run from one dashboard: table bookings, food orders, payments, marketing and daily revenue, with customer offers and monthly analysis.",
-      highlights: [
-        "Handles a restaurant's table bookings, food orders, payments, marketing and daily revenue from a single dashboard, with customer offers and monthly analysis; it deliberately leaves out inventory and staff management.",
-        "Multi-tenant by design: every restaurant runs on one shared template, and features unlock according to its subscription tier.",
-        "Monorepo with a Next.js dashboard and a separate Dockerised core service, on Supabase (PostgreSQL).",
-        "Cost-aware: whatever plain code can do is done by code, and the cheapest suitable LLM is used only where it is needed, which keeps running costs low.",
-        "Foundation built and tagged, with docs written at every build phase so anyone can join and contribute.",
-      ],
-      planned: [
-        "A WhatsApp ordering agent",
-        "Voice and AI-call ordering in higher tiers",
-        "Online restaurant billing as the entry product",
+        "Founded Ordo, a hyperlocal quick-commerce startup connecting local retailers, customers, and delivery partners in Pune, and designed its architecture and backend. The build is currently paused.",
+        "Designed secure REST APIs for authentication, order management, and inventory operations, validated with Postman.",
+        "Designed backend workflows for order processing and delivery tracking, and a React Native app with real-time order status updates.",
       ],
     },
     {
@@ -396,7 +406,7 @@ export const profile: ProfileData = {
       id: "languages",
       label: "Languages",
       core: true,
-      items: ["Java", "JavaScript", "Python", "SQL"],
+      items: ["Java", "JavaScript", "TypeScript", "Python", "SQL"],
     },
     {
       id: "backend",
@@ -411,6 +421,15 @@ export const profile: ProfileData = {
       ],
     },
     {
+      id: "payments",
+      label: "Payments & Messaging",
+      core: true,
+      items: [
+        "Razorpay (merchant onboarding, payments, webhooks)",
+        "WhatsApp Business / Meta Cloud API",
+      ],
+    },
+    {
       id: "ai",
       label: "AI / ML",
       core: true,
@@ -418,6 +437,7 @@ export const profile: ProfileData = {
         "LLM APIs (OpenAI, Anthropic, Google)",
         "Retrieval-Augmented Generation (RAG)",
         "Multi-Agent Systems",
+        "Workflow Automation",
         "Prompt Engineering",
       ],
     },
@@ -430,6 +450,7 @@ export const profile: ProfileData = {
         "pgvector",
         "MongoDB",
         "MySQL",
+        "Next.js",
         "React.js",
         "React Native",
         "HTML",
@@ -445,6 +466,8 @@ export const profile: ProfileData = {
         "JWT Auth",
         "HMAC-Signed Webhooks",
         "Docker",
+        "Railway",
+        "Cloudflare",
         "Git",
         "GitHub",
         "Postman",
@@ -452,6 +475,8 @@ export const profile: ProfileData = {
         "Render",
         "Vercel",
         "Supabase",
+        "Meta Business Suite",
+        "Google Ads",
       ],
     },
   ],
@@ -473,7 +498,7 @@ export const profile: ProfileData = {
     {
       id: "fullstack-web",
       name: "Full Stack Web Development",
-      issuer: "Chai aur Code / Udemy",
+      issuer: "Apna College; Chai aur Code / Udemy",
     },
   ],
 
@@ -491,9 +516,9 @@ export const profile: ProfileData = {
     },
     {
       id: "founder",
-      title: "Founder of Ordo",
+      title: "Founder of LeadLoop and Ordo",
       detail:
-        "Founded and leads development of Ordo, a hyperlocal quick-commerce startup connecting local retailers, customers, and delivery partners.",
+        "Founded and runs LeadLoop, live in 10+ restaurants, and founded Ordo, a hyperlocal quick-commerce startup connecting local retailers, customers, and delivery partners (build paused).",
     },
   ],
 
@@ -503,8 +528,8 @@ export const profile: ProfileData = {
     {
       id: "looking-for",
       title: "What he's looking for",
-      text: "He is looking for a job or an internship as an AI, backend and automation engineer.",
-      tags: ["hiring", "hire", "role", "roles", "job", "internship", "intern", "opportunity", "open", "looking", "position"],
+      text: "He is looking for full-time SDE and backend roles, across backend, AI, payments and automation engineering.",
+      tags: ["hiring", "hire", "role", "roles", "job", "full-time", "sde", "internship", "intern", "opportunity", "open", "looking", "position"],
     },
     {
       id: "location",
@@ -541,8 +566,8 @@ export const profile: ProfileData = {
     pitches: {
       recruiter: {
         label: "Recruiter",
-        projectIds: ["siliqo", "vayris", "ordo"],
-        skillGroupIds: ["languages", "backend", "ai"],
+        projectIds: ["leadloop", "siliqo", "vayris"],
+        skillGroupIds: ["languages", "backend", "payments", "ai"],
         actions: ["respond", "resume", "linkedin", "match"],
       },
       engineer: {
@@ -553,13 +578,13 @@ export const profile: ProfileData = {
       },
       founder: {
         label: "Founder",
-        projectIds: ["ordo", "leadloop", "siliqo"],
+        projectIds: ["leadloop", "ordo", "siliqo"],
         skillGroupIds: [],
-        actions: ["respond", "linkedin", "project:ordo"],
+        actions: ["respond", "linkedin", "project:leadloop"],
       },
       browsing: {
         label: "Just browsing",
-        projectIds: ["siliqo", "vayris", "ordo", "leadloop", "cloudtasks"],
+        projectIds: ["leadloop", "siliqo", "vayris", "ordo", "cloudtasks"],
         skillGroupIds: [],
         actions: ["tour", "work", "respond"],
       },
